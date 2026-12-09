@@ -18,6 +18,18 @@ make install DESTDIR="$(pwd)/updates"
 
 cd updates && for rpm in ../tmp/rpms/*.rpm; do rpm2cpio "$rpm" | cpio -idmu 2>/dev/null; done
 
+# Optionally merge anaconda backend changes from ANACONDA_DIR
+if [ -n "${ANACONDA_DIR:-}" ]; then
+    echo "Merging anaconda updates.img from ${ANACONDA_DIR}"
+    tag=$(cd "${ANACONDA_DIR}" && git describe --tags --abbrev=0 2>/dev/null || echo "")
+    if [ -z "$tag" ]; then
+        echo "WARNING: could not determine anaconda tag in ${ANACONDA_DIR}" >&2
+    else
+        (cd "${ANACONDA_DIR}" && ./scripts/makeupdates -t "$tag")
+    fi
+    gzip -dc "${ANACONDA_DIR}/updates.img" | cpio -idmu 2>/dev/null
+fi
+
 find . | cpio -c -o 2>/dev/null | gzip -9 > ../updates.img
 cd ..
 rm -rf updates

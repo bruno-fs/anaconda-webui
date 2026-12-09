@@ -255,6 +255,17 @@ $(UPDATES_IMG): $(DIST_TEST) tmp/rpms prepare-test-deps
 		echo "WARNING: tmp/rpms is older than 7 days, consider running 'make clean-test-artifacts'"; \
 	fi
 	$(call toolbox_run, test/prepare-updates-img)
+	@if [ -n "$${ANACONDA_DIR}" ]; then \
+		echo "Merging anaconda updates.img from $${ANACONDA_DIR}"; \
+		tag=$$(cd "$${ANACONDA_DIR}" && git describe --tags --abbrev=0 2>/dev/null || echo ""); \
+		if [ -z "$$tag" ]; then echo "WARNING: could not determine anaconda tag in $${ANACONDA_DIR}" >&2; else (cd "$${ANACONDA_DIR}" && ./scripts/makeupdates -t "$$tag"); fi; \
+		rm -rf updates && mkdir -p updates; \
+		cd updates && gzip -dc ../updates.img | cpio -idmu 2>/dev/null; \
+		gzip -dc "$${ANACONDA_DIR}/updates.img" | cpio -idmu 2>/dev/null; \
+		find . | cpio -c -o 2>/dev/null | gzip -9 > ../updates.img; \
+		cd .. && rm -rf updates; \
+		cp updates.img "updates-$$(echo $(TEST_OS) | sed 's/-boot//').img"; \
+	fi
 
 .PHONY: clean-test-artifacts
 clean-test-artifacts:
