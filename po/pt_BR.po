@@ -2086,6 +2086,30 @@ msgstr "transitório, será usado o DHCP"
 msgid "undo"
 msgstr "desfazer"
 
+#: src/components/login/LoginPage.jsx:78
+msgid "Fedora"
+msgstr "Fedora"
+
+#: src/components/login/LoginPage.jsx:79
+msgid "Access the remote installer"
+msgstr "Acessar o instalador remoto"
+
+#: src/components/login/LoginPage.jsx:80
+msgid "Install Fedora on another machine using this browser."
+msgstr "Instale o Fedora em outra máquina usando este navegador."
+
+#: src/components/login/LoginPage.jsx:82
+msgid "PIN"
+msgstr "PIN"
+
+#: src/components/login/LoginPage.jsx:102
+msgid "Enter the PIN for the machine you are installing."
+msgstr "Digite o PIN da máquina que você está instalando."
+
+#: src/components/login/LoginPage.jsx:108
+msgid "Connect to installer"
+msgstr "Conectar ao instalador"
+
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
 #~ "O editor de armazenamento está disponível apenas na etapa `Método de "

@@ -160,6 +160,15 @@ install: $(DIST_TEST) po/LINGUAS
 	# Fedora: /usr/share/pixmaps/fedora-logo.png (fedora-logos), RHEL: /usr/share/pixmaps/redhat-logo.png (redhat-logos)
 	# Downstream RHEL can change this target without touching JS code
 	ln -sf /usr/share/pixmaps/fedora-logo.png $(DESTDIR)/usr/share/cockpit/$(PACKAGE_NAME)/logo.png
+	# Login translations via anon static (cockpit's po.js is not anon for CustomLoginPage,
+	# and /cockpit/static/po.* collides with cockpit's own files — use anaconda- prefix)
+	mkdir -p $(DESTDIR)/usr/share/cockpit/static
+	for f in $(DESTDIR)/usr/share/cockpit/$(PACKAGE_NAME)/po.*.js.gz; do \
+		[ -e "$$f" ] || continue; \
+		base=$$(basename "$$f" .gz); \
+		ln -sf "/usr/share/cockpit/$(PACKAGE_NAME)/$${base}.gz" "$(DESTDIR)/usr/share/cockpit/static/po.anaconda.$${base#po.}.gz"; \
+		gzip -dc "$$f" > "$(DESTDIR)/usr/share/cockpit/static/po.anaconda.$${base#po.}" 2>/dev/null || true; \
+	done
 
 dist: $(TARFILE)
 	@ls -1 $(TARFILE)
