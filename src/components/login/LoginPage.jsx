@@ -36,6 +36,18 @@ export const LoginPage = () => {
     const [error, setError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [pinHidden, setPinHidden] = useState(true);
+    const [prettyName, setPrettyName] = useState("");
+
+    React.useEffect(() => {
+        fetch("cockpit/static/os-release.anaconda")
+                .then(r => r.ok ? r.text() : null)
+                .then(t => {
+                    if (!t) return;
+                    const m = t.match(/^PRETTY_NAME="(.*)"/m) || t.match(/^PRETTY_NAME=(.*)/m);
+                    if (m) setPrettyName(m[1].replace(/^"|"$/g, ""));
+                })
+                .catch(() => {});
+    }, []);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -76,7 +88,7 @@ export const LoginPage = () => {
             <Card className="login-card">
                 <CardBody>
                     <img src="cockpit/static/logo.png" alt="Fedora" className="login-logo" />
-                    <div className="login-product-label">{_("Fedora")}</div>
+                    <div className="login-product-label">{prettyName || _("Fedora")}</div>
                     <h1 className="login-title">{_("Access the remote installer")}</h1>
                     <p className="login-subtitle">{_("Install Fedora on another machine using this browser.")}</p>
                     <Form onSubmit={handleSubmit} className="login-form">

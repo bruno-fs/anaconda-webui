@@ -160,6 +160,9 @@ install: $(DIST_TEST) po/LINGUAS
 	# Fedora: /usr/share/pixmaps/fedora-logo.png (fedora-logos), RHEL: /usr/share/pixmaps/redhat-logo.png (redhat-logos)
 	# Downstream RHEL can change this target without touching JS code
 	ln -sf /usr/share/pixmaps/fedora-logo.png $(DESTDIR)/usr/share/cockpit/$(PACKAGE_NAME)/logo.png
+	# OS release info for login product label (anon static, pre-auth) — symlink to host os-release for runtime PRETTY_NAME
+	mkdir -p $(DESTDIR)/usr/share/cockpit/static
+	ln -sf /etc/os-release $(DESTDIR)/usr/share/cockpit/static/os-release.anaconda
 	# Login translations via anon static (cockpit's po.js is not anon for CustomLoginPage,
 	# and /cockpit/static/po.* collides with cockpit's own files — use anaconda- prefix)
 	mkdir -p $(DESTDIR)/usr/share/cockpit/static
